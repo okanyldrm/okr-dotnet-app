@@ -14,6 +14,11 @@ if (string.IsNullOrWhiteSpace(connectionString))
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
 
+// Dokploy: Cors__AllowedOrigins__0=https://react-domain ortam değişkeni
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
+    policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
+
 builder.Services.AddProblemDetails();
 builder.Services.AddValidation();
 builder.Services.AddEndpointsApiExplorer();
@@ -23,6 +28,7 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseCors();
 
 // Test amaçlı olduğu için Swagger her ortamda açık
 app.UseSwagger();
