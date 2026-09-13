@@ -4,3 +4,22 @@ GET {{OkrDotnetApp_HostAddress}}/api/test
 Accept: application/json
 
 ###
+
+GET {{OkrDotnetApp_HostAddress}}/api/objectives
+Accept: application/json
+
+###
+
+POST {{OkrDotnetApp_HostAddress}}/api/objectives
+Content-Type: application/json
+
+{
+  "title": "Müşteri memnuniyetini artır",
+  "description": "Q4 NPS skorunu 50'nin üzerine çıkar"
+}
+
+###
+
+DELETE {{OkrDotnetApp_HostAddress}}/api/objectives/00000000-0000-0000-0000-000000000000
+
+###
